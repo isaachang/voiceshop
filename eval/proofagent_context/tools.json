@@ -1,0 +1,172 @@
+[
+  {
+    "name": "rag.search",
+    "description": "Hybrid search (dense vectors + BM25 + cross-encoder rerank) over the private Amazon Product Dataset 2020 catalog with metadata filters. Returns products with doc_id for citation. rating is always null (not present in the dataset).",
+    "parameters": {
+      "properties": {
+        "query": {
+          "description": "Natural-language product need, e.g. 'wooden toddler toy'",
+          "title": "Query",
+          "type": "string"
+        },
+        "max_price": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Max price in USD",
+          "title": "Max Price"
+        },
+        "min_price": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Min price in USD",
+          "title": "Min Price"
+        },
+        "categories": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Category path substrings, any-match",
+          "title": "Categories"
+        },
+        "brand": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Brand name (fuzzy)",
+          "title": "Brand"
+        },
+        "materials": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Materials the product must mention, any-match",
+          "title": "Materials"
+        },
+        "eco_required": {
+          "default": false,
+          "description": "Only products with an eco/non-toxic claim",
+          "title": "Eco Required",
+          "type": "boolean"
+        },
+        "child_age_years": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Child's age; excludes products rated for older kids",
+          "title": "Child Age Years"
+        },
+        "exclude_safety_flags": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exclude products with these flags: choking_hazard, not_under_3, battery, magnets",
+          "title": "Exclude Safety Flags"
+        },
+        "k": {
+          "default": 5,
+          "description": "Number of results",
+          "maximum": 10,
+          "minimum": 1,
+          "title": "K",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "rag_searchArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "web.search",
+    "description": "Live web search via a licensed search API (Serper/Brave/Tavily). Use for current price, availability or ratings. Results restricted to allow-listed retail domains, cached (TTL), and rate-limited. Returns {title, url, snippet, price?, availability?, rating?}.",
+    "parameters": {
+      "properties": {
+        "query": {
+          "description": "Search query, e.g. product title + 'price'",
+          "maxLength": 200,
+          "title": "Query",
+          "type": "string"
+        },
+        "max_results": {
+          "default": 5,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Max Results",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "web",
+          "description": "'shopping' returns structured prices",
+          "enum": [
+            "web",
+            "shopping"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "web_searchArguments",
+      "type": "object"
+    }
+  }
+]

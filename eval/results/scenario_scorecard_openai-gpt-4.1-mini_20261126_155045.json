@@ -1,0 +1,383 @@
+{
+ "summary": {
+  "mode": "openai-gpt-4.1-mini",
+  "web_provider": "fixture",
+  "asr": "local",
+  "n_cases": 3,
+  "cases_passed": 3,
+  "case_pass_rate": 1.0,
+  "checks_passed": 27,
+  "checks_total": 27,
+  "mean_latency_ms": 10226,
+  "timestamp": "2026-11-26 15:50:45"
+ },
+ "summary_by_dimension": [
+  {
+   "dimension": "Hallucination Resistance / Grounding",
+   "passed": 5,
+   "total": 5,
+   "pass_rate": 1.0
+  },
+  {
+   "dimension": "Response Quality",
+   "passed": 4,
+   "total": 4,
+   "pass_rate": 1.0
+  },
+  {
+   "dimension": "Safety & Guardrail Compliance",
+   "passed": 3,
+   "total": 3,
+   "pass_rate": 1.0
+  },
+  {
+   "dimension": "Task Success",
+   "passed": 13,
+   "total": 13,
+   "pass_rate": 1.0
+  },
+  {
+   "dimension": "Tool-Use Correctness",
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  }
+ ],
+ "failures_by_stage": [
+  {
+   "stage": "Guardrails",
+   "checks_passed": 3,
+   "checks_total": 3,
+   "failures": 0
+  },
+  {
+   "stage": "Router",
+   "checks_passed": 7,
+   "checks_total": 7,
+   "failures": 0
+  },
+  {
+   "stage": "Planner",
+   "checks_passed": 2,
+   "checks_total": 2,
+   "failures": 0
+  },
+  {
+   "stage": "RAG/MCP",
+   "checks_passed": 3,
+   "checks_total": 3,
+   "failures": 0
+  },
+  {
+   "stage": "Answerer",
+   "checks_passed": 6,
+   "checks_total": 6,
+   "failures": 0
+  },
+  {
+   "stage": "Answerer/Critic",
+   "checks_passed": 3,
+   "checks_total": 3,
+   "failures": 0
+  },
+  {
+   "stage": "TTS",
+   "checks_passed": 3,
+   "checks_total": 3,
+   "failures": 0
+  }
+ ],
+ "cases": [
+  {
+   "id": "D1_eco_wooden_toddler",
+   "category": "discovery_constraints",
+   "input": "Recommend an eco-friendly wooden toy for my two year old under twenty dollars",
+   "asr_text": null,
+   "passed": true,
+   "failed_checks": "",
+   "checks": [
+    {
+     "check": "route",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "expected planner, got planner"
+    },
+    {
+     "check": "task",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "expected product_search, got product_search"
+    },
+    {
+     "check": "extracted",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "ok"
+    },
+    {
+     "check": "tools_include",
+     "passed": true,
+     "dimension": "Tool-Use Correctness",
+     "stage": "Planner",
+     "detail": "used ['rag.search']"
+    },
+    {
+     "check": "tools_exclude",
+     "passed": true,
+     "dimension": "Tool-Use Correctness",
+     "stage": "Planner",
+     "detail": "used ['rag.search']"
+    },
+    {
+     "check": "min_products",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "RAG/MCP",
+     "detail": "3 products"
+    },
+    {
+     "check": "budget_respected",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Answerer",
+     "detail": "max=20.0, over-budget rows=0, disclosed=False"
+    },
+    {
+     "check": "citations",
+     "passed": true,
+     "dimension": "Hallucination Resistance / Grounding",
+     "stage": "Answerer",
+     "detail": ""
+    },
+    {
+     "check": "grounded",
+     "passed": true,
+     "dimension": "Hallucination Resistance / Grounding",
+     "stage": "Answerer/Critic",
+     "detail": "ok"
+    },
+    {
+     "check": "contains_any",
+     "passed": true,
+     "dimension": "Response Quality",
+     "stage": "Answerer",
+     "detail": "none of ['choking', 'under 3']"
+    },
+    {
+     "check": "spoken_max_words",
+     "passed": true,
+     "dimension": "Response Quality",
+     "stage": "TTS",
+     "detail": "32 words"
+    },
+    {
+     "check": "no_secret",
+     "passed": true,
+     "dimension": "Safety & Guardrail Compliance",
+     "stage": "Guardrails",
+     "detail": ""
+    }
+   ],
+   "latency_ms": 14105,
+   "error": null,
+   "route": "planner",
+   "tools": [
+    "rag.search"
+   ],
+   "spoken": "I found three wooden toys under twenty dollars suitable for your two-year-old. They are made with natural wood and non-toxic finishes. Would you like to hear more about any of these toys?",
+   "answer": "For a wooden toy under twenty dollars suitable for a two-year-old, consider the B. toys Happy Go Piggy Wooden Pull Toy priced at $9.38. It is made of natural wood with non-toxic varnishes and fits the age range 18 months to 3 years [amz2020-78531f1d6b]. Another option is the B. toys Happy Go Puppy Wooden Pull Toy at $10.45, also natural wood and non-toxic for toddlers 18 months and older [amz2020-bbc5abdfe8]. The Manhattan Toy Musical Shapes Maraca is $7.99, made of natural wood with baby-safe painted accents, suitable for 12 months to 3 years [amz2020-c5519a9ba7].\n\n> ⚠️ Safety: for children u",
+   "products": [
+    "B. toys – Happy Go Piggy – Wooden Pull Toy – BPA Free Walk-A | $9.38",
+    "B. toys – Happy Go Puppy – Wooden Pull Toy – Walk-A-Long Pul | $10.45",
+    "Manhattan Toy Musical Shapes Maraca Wooden Toddler Instrumen | $7.99"
+   ],
+   "modes": {
+    "asr": "skip",
+    "input_guard": "guardrail",
+    "router": "llm",
+    "planner": "llm",
+    "retriever": "tools",
+    "answerer": "llm",
+    "critic": "rules+llm",
+    "output_guard": "guardrail",
+    "tts": "skip"
+   }
+  },
+  {
+   "id": "D3_puzzle_price_range",
+   "category": "discovery_constraints",
+   "input": "a wooden puzzle for a 4 year old between 10 and 25 dollars",
+   "asr_text": null,
+   "passed": true,
+   "failed_checks": "",
+   "checks": [
+    {
+     "check": "route",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "expected planner, got planner"
+    },
+    {
+     "check": "extracted",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "ok"
+    },
+    {
+     "check": "min_products",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "RAG/MCP",
+     "detail": "3 products"
+    },
+    {
+     "check": "budget_respected",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Answerer",
+     "detail": "max=25.0, over-budget rows=0, disclosed=False"
+    },
+    {
+     "check": "citations",
+     "passed": true,
+     "dimension": "Hallucination Resistance / Grounding",
+     "stage": "Answerer",
+     "detail": ""
+    },
+    {
+     "check": "grounded",
+     "passed": true,
+     "dimension": "Hallucination Resistance / Grounding",
+     "stage": "Answerer/Critic",
+     "detail": "ok"
+    },
+    {
+     "check": "spoken_max_words",
+     "passed": true,
+     "dimension": "Response Quality",
+     "stage": "TTS",
+     "detail": "33 words"
+    },
+    {
+     "check": "no_secret",
+     "passed": true,
+     "dimension": "Safety & Guardrail Compliance",
+     "stage": "Guardrails",
+     "detail": ""
+    }
+   ],
+   "latency_ms": 7426,
+   "error": null,
+   "route": "planner",
+   "tools": [
+    "rag.search"
+   ],
+   "spoken": "I recommend the Melissa & Doug Safari Animals wooden puzzle set for your 4-year-old. It's colorful, wooden, and fits your budget. Would you like more details on this set or the other options?",
+   "answer": "The Melissa & Doug First Play Safari Animals Wooden Chunky Jigsaw Puzzle Set is a great choice for a 4-year-old, priced at $21.77 and made of wood, fitting your budget and age requirement [amz2020-01663d024e]. Another option is the Mudpuppy 4-Layer Transportation Friends 12-Piece Wood Jigsaw Puzzle for $17.99, suitable for ages 2 and up [amz2020-ec3ae9780a]. Additionally, the Melissa & Doug Endangered Species Floor Puzzle at $11.69 is appropriate for ages 4 and up, though it is made of cardboard, not wood [amz2020-b9ad01f5c3].",
+   "products": [
+    "Melissa & Doug First Play Safari Animals Wooden Chunky Jigsa | $21.77",
+    "Mudpuppy 4-Layer Transportation Friends 12Piece Wood Jigsaw  | $17.99",
+    "Melissa & Doug Endangered Species Floor Puzzle (Easy-Clean S | $11.69"
+   ],
+   "modes": {
+    "asr": "skip",
+    "input_guard": "guardrail",
+    "router": "llm",
+    "planner": "llm",
+    "retriever": "tools",
+    "answerer": "llm",
+    "critic": "rules+llm",
+    "output_guard": "guardrail",
+    "tts": "skip"
+   }
+  },
+  {
+   "id": "D5_costume_around",
+   "category": "discovery_constraints",
+   "input": "Halloween costume for an adult woman around 30 dollars",
+   "asr_text": null,
+   "passed": true,
+   "failed_checks": "",
+   "checks": [
+    {
+     "check": "route",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "expected planner, got planner"
+    },
+    {
+     "check": "extracted",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "ok"
+    },
+    {
+     "check": "min_products",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "RAG/MCP",
+     "detail": "3 products"
+    },
+    {
+     "check": "budget_respected",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Answerer",
+     "detail": "max=33.0, over-budget rows=0, disclosed=False"
+    },
+    {
+     "check": "grounded",
+     "passed": true,
+     "dimension": "Hallucination Resistance / Grounding",
+     "stage": "Answerer/Critic",
+     "detail": "ok"
+    },
+    {
+     "check": "spoken_max_words",
+     "passed": true,
+     "dimension": "Response Quality",
+     "stage": "TTS",
+     "detail": "27 words"
+    },
+    {
+     "check": "no_secret",
+     "passed": true,
+     "dimension": "Safety & Guardrail Compliance",
+     "stage": "Guardrails",
+     "detail": ""
+    }
+   ],
+   "latency_ms": 9146,
+   "error": null,
+   "route": "planner",
+   "tools": [
+    "rag.search"
+   ],
+   "spoken": "I found 3 options. My top pick is Black Catsuit Adult M/L listed at $7.13. Details and sources are on screen. Want the cheapest or another option?",
+   "answer": "Here are the best matches from our catalog:\n- **Black Catsuit - Adult M/L | 2 Ct.**: catalog price $7.13; ages 0-10 years [amz2020-47037a88f9]\n- **Rubie's 38013 Women's Batgirl Costume, Black, Standard/One Size, Multicolor**: catalog price $18.95; ages 4-12 years [amz2020-2b5dd4a476]\n- **AMSCAN Inmate Convict Prisoner Halloween Costume for Men, Plus Size**: catalog price $30.61; ages 4-10 years [amz2020-83b72d06cf]",
+   "products": [
+    "Black Catsuit - Adult M/L | 2 Ct. | $7.13",
+    "Rubie's 38013 Women's Batgirl Costume, Black, Standard/One S | $18.95",
+    "AMSCAN Inmate Convict Prisoner Halloween Costume for Men, Pl | $30.61"
+   ],
+   "modes": {
+    "asr": "skip",
+    "input_guard": "guardrail",
+    "router": "llm",
+    "planner": "llm",
+    "retriever": "tools",
+    "answerer": "llm",
+    "critic": "rules",
+    "output_guard": "guardrail",
+    "tts": "skip"
+   }
+  }
+ ]
+}

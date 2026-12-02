@@ -1,0 +1,28 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/*.jsonl
+logs/runs/
+data/raw/*.zip
+data/index/
+.cache/
+.DS_Store
+
+# --- added for the GitHub upload (2026-12-02)
+# generated / downloadable data: `make data && make index` rebuilds it
+data/raw/*.csv
+data/processed/
+# local run logs, including recorded voice clips
+logs/*
+!logs/.gitkeep
+# web build + deps
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+# local tooling
+.claude/
+.env.*
+!.env.example
+*.mp4

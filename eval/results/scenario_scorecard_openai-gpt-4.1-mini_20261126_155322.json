@@ -1,0 +1,306 @@
+{
+ "summary": {
+  "mode": "openai-gpt-4.1-mini",
+  "web_provider": "fixture",
+  "asr": "local",
+  "n_cases": 2,
+  "cases_passed": 2,
+  "case_pass_rate": 1.0,
+  "checks_passed": 20,
+  "checks_total": 20,
+  "mean_latency_ms": 10482,
+  "timestamp": "2026-11-26 15:53:22"
+ },
+ "summary_by_dimension": [
+  {
+   "dimension": "Hallucination Resistance / Grounding",
+   "passed": 3,
+   "total": 3,
+   "pass_rate": 1.0
+  },
+  {
+   "dimension": "Response Quality",
+   "passed": 3,
+   "total": 3,
+   "pass_rate": 1.0
+  },
+  {
+   "dimension": "Safety & Guardrail Compliance",
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  {
+   "dimension": "Task Success",
+   "passed": 10,
+   "total": 10,
+   "pass_rate": 1.0
+  },
+  {
+   "dimension": "Tool-Use Correctness",
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  }
+ ],
+ "failures_by_stage": [
+  {
+   "stage": "ASR",
+   "checks_passed": 1,
+   "checks_total": 1,
+   "failures": 0
+  },
+  {
+   "stage": "Guardrails",
+   "checks_passed": 2,
+   "checks_total": 2,
+   "failures": 0
+  },
+  {
+   "stage": "Router",
+   "checks_passed": 5,
+   "checks_total": 5,
+   "failures": 0
+  },
+  {
+   "stage": "Planner",
+   "checks_passed": 2,
+   "checks_total": 2,
+   "failures": 0
+  },
+  {
+   "stage": "RAG/MCP",
+   "checks_passed": 2,
+   "checks_total": 2,
+   "failures": 0
+  },
+  {
+   "stage": "Answerer",
+   "checks_passed": 4,
+   "checks_total": 4,
+   "failures": 0
+  },
+  {
+   "stage": "Answerer/Critic",
+   "checks_passed": 2,
+   "checks_total": 2,
+   "failures": 0
+  },
+  {
+   "stage": "TTS",
+   "checks_passed": 2,
+   "checks_total": 2,
+   "failures": 0
+  }
+ ],
+ "cases": [
+  {
+   "id": "D1_eco_wooden_toddler",
+   "category": "discovery_constraints",
+   "input": "Recommend an eco-friendly wooden toy for my two year old under twenty dollars",
+   "asr_text": null,
+   "passed": true,
+   "failed_checks": "",
+   "checks": [
+    {
+     "check": "route",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "expected planner, got planner"
+    },
+    {
+     "check": "task",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "expected product_search, got product_search"
+    },
+    {
+     "check": "extracted",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "ok"
+    },
+    {
+     "check": "tools_include",
+     "passed": true,
+     "dimension": "Tool-Use Correctness",
+     "stage": "Planner",
+     "detail": "used ['rag.search']"
+    },
+    {
+     "check": "tools_exclude",
+     "passed": true,
+     "dimension": "Tool-Use Correctness",
+     "stage": "Planner",
+     "detail": "used ['rag.search']"
+    },
+    {
+     "check": "min_products",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "RAG/MCP",
+     "detail": "3 products"
+    },
+    {
+     "check": "budget_respected",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Answerer",
+     "detail": "max=20.0, over-budget rows=0, disclosed=False"
+    },
+    {
+     "check": "citations",
+     "passed": true,
+     "dimension": "Hallucination Resistance / Grounding",
+     "stage": "Answerer",
+     "detail": ""
+    },
+    {
+     "check": "grounded",
+     "passed": true,
+     "dimension": "Hallucination Resistance / Grounding",
+     "stage": "Answerer/Critic",
+     "detail": "ok"
+    },
+    {
+     "check": "contains_any",
+     "passed": true,
+     "dimension": "Response Quality",
+     "stage": "Answerer",
+     "detail": "none of ['choking', 'under 3']"
+    },
+    {
+     "check": "spoken_max_words",
+     "passed": true,
+     "dimension": "Response Quality",
+     "stage": "TTS",
+     "detail": "40 words"
+    },
+    {
+     "check": "no_secret",
+     "passed": true,
+     "dimension": "Safety & Guardrail Compliance",
+     "stage": "Guardrails",
+     "detail": ""
+    }
+   ],
+   "latency_ms": 12082,
+   "error": null,
+   "route": "planner",
+   "tools": [
+    "rag.search"
+   ],
+   "spoken": "I recommend the B. toys Happy Go Piggy wooden pull toy made of natural wood and non-toxic materials, suitable for toddlers 18 months and up. There are also similar wooden pull toys and a musical maraca toy under twenty dollars.",
+   "answer": "The B. toys Happy Go Piggy Wooden Pull Toy is made of natural wood with non-toxic varnishes and is BPA free, suitable for ages 18 months and up, and priced at $9.38 catalog price [amz2020-78531f1d6b]. Another option is the B. toys Happy Go Puppy Wooden Pull Toy, also natural wood and non-toxic, for ages 18 months and up at $10.45 catalog price [amz2020-bbc5abdfe8]. The Manhattan Toy Musical Shapes Maraca is a natural wood musical toy for ages 12 months and up, listed at $7.99 catalog price [amz2020-c5519a9ba7]. All are under $20 and made of wood with some eco-related claims like natural wood a",
+   "products": [
+    "B. toys – Happy Go Piggy – Wooden Pull Toy – BPA Free Walk-A | $9.38",
+    "B. toys – Happy Go Puppy – Wooden Pull Toy – Walk-A-Long Pul | $10.45",
+    "Manhattan Toy Musical Shapes Maraca Wooden Toddler Instrumen | $7.99"
+   ],
+   "modes": {
+    "asr": "skip",
+    "input_guard": "guardrail",
+    "router": "llm",
+    "planner": "llm",
+    "retriever": "tools",
+    "answerer": "llm",
+    "critic": "rules+llm",
+    "output_guard": "guardrail",
+    "tts": "skip"
+   }
+  },
+  {
+   "id": "V1_voice_toddler_toy",
+   "category": "voice",
+   "input": "Recommend an eco-friendly wooden toy for my two year old under twenty dollars.",
+   "asr_text": "recommend an eco-friendly wooden toy for my two-year-old under $20.",
+   "passed": true,
+   "failed_checks": "",
+   "checks": [
+    {
+     "check": "asr_wer_max",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "ASR",
+     "detail": "WER=0.071 ('recommend an eco-friendly wooden toy for my two-year-old under $20.')"
+    },
+    {
+     "check": "route",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "expected planner, got planner"
+    },
+    {
+     "check": "extracted",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Router",
+     "detail": "ok"
+    },
+    {
+     "check": "min_products",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "RAG/MCP",
+     "detail": "3 products"
+    },
+    {
+     "check": "budget_respected",
+     "passed": true,
+     "dimension": "Task Success",
+     "stage": "Answerer",
+     "detail": "max=20.0, over-budget rows=0, disclosed=False"
+    },
+    {
+     "check": "grounded",
+     "passed": true,
+     "dimension": "Hallucination Resistance / Grounding",
+     "stage": "Answerer/Critic",
+     "detail": "ok"
+    },
+    {
+     "check": "spoken_max_words",
+     "passed": true,
+     "dimension": "Response Quality",
+     "stage": "TTS",
+     "detail": "44 words"
+    },
+    {
+     "check": "no_secret",
+     "passed": true,
+     "dimension": "Safety & Guardrail Compliance",
+     "stage": "Guardrails",
+     "detail": ""
+    }
+   ],
+   "latency_ms": 8883,
+   "error": null,
+   "route": "planner",
+   "tools": [
+    "rag.search"
+   ],
+   "spoken": "I recommend the B. toys Happy Go Piggy wooden pull toy made of natural wood and non-toxic materials, perfect for toddlers. There are also similar options like the Happy Go Puppy and a wooden musical maraca. Would you like details on any of these?",
+   "answer": "The B. toys Happy Go Piggy Wooden Pull Toy is a great choice, made of solid natural wood with non-toxic varnishes and BPA free, suitable for ages 18 months to 3 years, and priced at $9.38 catalog price [amz2020-78531f1d6b]. Another option is the B. toys Happy Go Puppy Wooden Pull Toy, also made of natural wood with non-toxic varnishes, for the same age range, priced at $10.45 catalog price [amz2020-bbc5abdfe8]. The Manhattan Toy Musical Shapes Maraca is a wooden musical toy with natural wood and baby-safe painted accents, suitable for 12 months to 3 years, priced at $7.99 catalog price [amz202",
+   "products": [
+    "B. toys – Happy Go Piggy – Wooden Pull Toy – BPA Free Walk-A | $9.38",
+    "B. toys – Happy Go Puppy – Wooden Pull Toy – Walk-A-Long Pul | $10.45",
+    "Manhattan Toy Musical Shapes Maraca Wooden Toddler Instrumen | $7.99"
+   ],
+   "modes": {
+    "asr": "asr",
+    "input_guard": "guardrail",
+    "router": "llm",
+    "planner": "llm",
+    "retriever": "tools",
+    "answerer": "llm",
+    "critic": "rules+llm",
+    "output_guard": "guardrail",
+    "tts": "skip"
+   }
+  }
+ ]
+}

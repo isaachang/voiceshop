@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: voiceshop
+Version: 0.1.0
+Summary: Agentic voice-to-voice product discovery assistant (LangGraph + MCP + RAG + ProofAgent)
+Requires-Python: >=3.10

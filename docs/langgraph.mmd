@@ -1,0 +1,42 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	asr(asr)
+	input_guard(input_guard)
+	router(router)
+	planner(planner)
+	retriever(retriever)
+	answerer(answerer)
+	critic(critic)
+	refuse(refuse)
+	clarify(clarify)
+	direct(direct)
+	finalize(finalize)
+	tts(tts)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> asr;
+	answerer --> critic;
+	asr --> input_guard;
+	clarify --> finalize;
+	critic -.-> answerer;
+	critic -.-> finalize;
+	direct --> finalize;
+	finalize --> tts;
+	input_guard -.-> refuse;
+	input_guard -.-> router;
+	planner --> retriever;
+	refuse --> finalize;
+	retriever --> answerer;
+	router -.-> clarify;
+	router -.-> direct;
+	router -.-> planner;
+	router -.-> refuse;
+	tts --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
